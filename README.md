@@ -54,16 +54,34 @@ curl -X POST http://localhost:8000/api/analyser -H "Content-Type: application/js
   -d '{"texte": "Congratulations! You won a free iPhone. Click here to claim"}'
 ```
 
-## Résultats de l'entraînement (à compléter avec VOS chiffres après `python ml/train.py`)
+## Résultats de l'entraînement
+
+Dataset : 5 574 messages (86,6 % ham, 13,4 % spam). Séparation 80 % / 20 % stratifiée :
+4 459 messages d'entraînement, 1 115 de test (966 ham, 149 spam).
 
 | Modèle                | Exactitude | Précision spam | Rappel spam | F1 spam |
 |-----------------------|-----------:|---------------:|------------:|--------:|
-| Naive Bayes           |    ...     |      ...       |     ...     |   ...   |
-| Régression logistique |    ...     |      ...       |     ...     |   ...   |
+| Naive Bayes           |      0,987 |          0,993 |       0,913 |   0,951 |
+| Régression logistique |      0,983 |          0,939 |       0,933 |   0,936 |
 
-Modèle retenu : ... (meilleur F1 sur la classe spam)
+Matrices de confusion (lignes = réalité, colonnes = prédiction) [ham, spam] :
 
-Matrice de confusion du modèle retenu : ...
+| Modèle                | VN  | FP | FN | VP  |
+|-----------------------|----:|---:|---:|----:|
+| Naive Bayes           | 965 |  1 | 13 | 136 |
+| Régression logistique | 957 |  9 | 10 | 139 |
+
+**Modèle retenu : Naive Bayes** (meilleur F1 sur la classe spam : 0,951).
+
+Lecture : Naive Bayes bloque presque aucun message légitime (1 faux positif) mais laisse passer
+13 arnaques. La régression logistique en laisse passer 10 (meilleur rappel) au prix de 9 faux
+positifs. Le choix par le F1 est un compromis ; si l'on voulait maximiser le rappel, la
+régression logistique serait préférable.
+
+Messages d'essai (probabilité de spam) : « WINNER!! ... » 100 % ; « URGENT: your account is
+blocked... » 79 % ; « Hey, are we still meeting... » 0,0 % ; « Can you buy some bread... » 0,1 %.
+
+Limite : le dataset est en anglais, le modèle reconnaît mal les arnaques en français.
 
 ## Réponses aux questions
 
