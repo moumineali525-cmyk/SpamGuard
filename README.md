@@ -1,3 +1,8 @@
+#Membres du groupe
+MOUMOUN ALI "RC" et NDOUNDA Michel "RC"
+
+
+
 # SpamGuard
 
 Application qui indique si un SMS est une arnaque.
