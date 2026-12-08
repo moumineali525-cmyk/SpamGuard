@@ -8,7 +8,7 @@ import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.ImageView;
 import android.widget.TextView;
-
+import android.content.Intent;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.widget.ImageViewCompat;
@@ -45,7 +45,13 @@ public class MainActivity extends AppCompatActivity {
 
     // Menu de la barre (entrees ajoutees aux etapes 5 et 6)
     MaterialToolbar toolbar = findViewById(R.id.toolbar);
-    toolbar.setOnMenuItemClickListener(item -> false);
+      toolbar.setOnMenuItemClickListener(item -> {
+          if (item.getItemId() == R.id.action_historique) {
+              startActivity(new Intent(this, HistoriqueActivity.class));
+              return true;
+          }
+          return false;
+      });
 
     // Bouton Coller
     findViewById(R.id.btnColler).setOnClickListener(v -> collerDepuisPressePapiers());
