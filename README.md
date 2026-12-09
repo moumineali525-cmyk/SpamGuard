@@ -2,6 +2,26 @@
 ## Auteur
 
 - MOUMOUN ALI  RC (travail individuel )
+
+
+## Questions de compréhension — Intégration de l'API hébergée
+
+**Auteurs :** [Votre Prénom NOM][cite: 19, 66]
+
+1. **Pourquoi le reste du code (modèles, ViewModel, écrans) n'a pas eu besoin d'être modifié lors du passage de l'API locale à l'API hébergée ?**
+   L'adresse du serveur est isolée dans `RetrofitClient`, tandis que les modèles (`ReponseAnalyse`, `EtatServeur`, `InfosModele`), `AnalyseRepository`, `AnalyseViewModel` et les `Activity` reposent sur le même contrat JSON et les mêmes abstractions[cite: 44, 45, 65, 66].
+
+2. **Pourquoi l'adresse `10.0.2.2` fonctionnait-elle dans l'émulateur, mais pas sur un vrai téléphone ?**
+   Dans l'émulateur Android, `10.0.2.2` est redirigé vers l'interface `localhost` de la machine hôte, alors que sur un téléphone physique `10.0.2.2` correspond à une adresse IP du réseau local et non au PC qui exécute l'API[cite: 45, 66].
+
+3. **Quelle est la différence entre un appel qui arrive dans `onFailure` et une réponse `404` ou `422` qui arrive dans `onResponse` ?**
+   `onFailure` survient lorsqu'aucune réponse HTTP complète n'a pu être obtenue (panne réseau, DNS introuvable, expiration du délai ou blocage de protocole), whereas `onResponse` est exécuté dès qu'une réponse HTTP revient du serveur, y compris avec un statut d'erreur comme `404` (route inexistante) ou `422` (données refusées à la validation)[cite: 39, 66].
+
+4. **Pourquoi n'avez-vous plus besoin du fichier `network_security_config.xml` ?**
+   L'API hébergée utilise `https://` (chiffrement TLS accepté par défaut par Android), contrairement au `http://` local qui nécessitait d'autoriser explicitement le trafic en clair (*cleartext*)[cite: 43, 66].
+
+
+
 # SpamGuard
 
 Détection de SMS frauduleux : modèle scikit-learn + API FastAPI + application Android
