@@ -1,3 +1,8 @@
+
+## Auteur
+
+- MOUMOUN ALI (travail individuel : étudiant A et étudiant B)
+
 # SpamGuard
 
 Détection de SMS frauduleux : modèle scikit-learn + API FastAPI + application Android
